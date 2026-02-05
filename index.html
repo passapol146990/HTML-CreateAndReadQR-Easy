@@ -1,50 +1,434 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CreateEZQR</title>
-    <link rel="icon" href="https://yt3.googleusercontent.com/hhCFdr0JFREWKxIe7IhnOYM9IObrUmZkVAKLfDmubNsnaTM0hrMJ7NzmmzkmT5aQ9iIUnF4n=s176-c-k-c0x00ffffff-no-rj">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" crossorigin="anonymous"></script>
+    <link rel="icon" href="icon.png" type="image/x-icon">
+    <title>Create And Scanner QR Code Easy - สร้าง QR Code</title>
     <style>
-        @media (min-width:200px) and (max-width:425px)  {
-            .qrcode-img{
-                width: 80%;
-                height: auto;
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: #121212;
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Theme Controls */
+        .theme-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding: 10px;
+        }
+
+        .theme-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            background-color: #333;
+            color: white;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .theme-btn.active {
+            background-color: #4CAF50;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px 0;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            color: #4CAF50;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+
+        /* Navigation */
+        .nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .nav-link {
+            padding: 10px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            background-color: #333;
+            color: white;
+        }
+
+        .nav-link.active {
+            background-color: #4CAF50;
+        }
+
+        /* Card Styles */
+        .card {
+            background-color: #1e1e1e;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #4CAF50;
+        }
+
+        .card-description {
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        /* Input & Button */
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .input-group {
+                flex-direction: row;
             }
         }
-        @media (min-width:426px) and (max-width:1000px) {
-            .qrcode-img{
-                width: 250px;
-                height: auto;
+
+        .input-field {
+            flex: 1;
+            padding: 12px 15px;
+            border-radius: 5px;
+            border: 1px solid #444;
+            font-size: 1rem;
+            background-color: #2d2d2d;
+            color: white;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+
+        .btn-primary {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            background-color: #4CAF50;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background-color: #45a049;
+        }
+
+        /* QR Code Display */
+        .qr-container {
+            min-height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #2d2d2d;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .placeholder {
+            text-align: center;
+            opacity: 0.7;
+        }
+
+        .placeholder-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            color: #666;
+        }
+
+        .qrcode-img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+        }
+
+        .qr-success {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .qr-text {
+            margin-top: 15px;
+            font-size: 1rem;
+        }
+
+        .qr-text span {
+            font-weight: 600;
+            color: #4CAF50;
+            word-break: break-all;
+        }
+
+        .error {
+            text-align: center;
+            color: #f44336;
+            padding: 20px;
+        }
+
+        /* Actions */
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn-secondary {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            background-color: #333;
+            color: white;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .btn-secondary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 30px;
+            border-top: 1px solid #333;
+            opacity: 0.8;
+        }
+
+        /* Light Theme Styles */
+        body.light-theme {
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        body.light-theme .card {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        body.light-theme .input-field {
+            background-color: white;
+            color: #333;
+            border: 1px solid #ddd;
+        }
+
+        body.light-theme .qr-container {
+            background-color: #f9f9f9;
+        }
+
+        body.light-theme .btn-secondary {
+            background-color: #e0e0e0;
+            color: #333;
+        }
+
+        body.light-theme .nav-link {
+            background-color: #e0e0e0;
+            color: #333;
+        }
+
+        body.light-theme .theme-btn {
+            background-color: #e0e0e0;
+            color: #333;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .nav {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .actions {
+                flex-direction: column;
+            }
+            
+            .btn-primary, .btn-secondary {
+                width: 100%;
             }
         }
     </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body class="bg-dark text-warning">
-    <div class="text-center container my-5">
-        <h1>ใส่ลิ้งก์หรือตัวหนังสือ</h1>
-        <div class="shadow input-group">
-            <input id="input" class="form-control" type="text" placeholder="ใส่ลิ้งก์หรือตัวหนังสือ...">
-            <button id="btn" class="btn btn-success">สร้างQRcode</button>
-        </div>
-        <hr>
-        <div id="QR"></div>
-        <div class="fixed-bottom my-5">
-            <div class="">
-                <div class="head"><h3>วิธีดาวโหลดรูป</h3></div>
-                <div class="body"><p>ดาวโหลดโดยการแคปหน้าจอ หรือบนคอม window + Shift + s</p></div>
-            </div>
-        </div>
+<body>
+    <!-- Theme Controls -->
+    <div class="theme-controls">
+        <button class="theme-btn active" data-theme="dark">
+            <i class="fas fa-moon"></i> Dark
+        </button>
+        <button class="theme-btn" data-theme="light">
+            <i class="fas fa-sun"></i> Light
+        </button>
     </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="nav">
+            <a href="index.html" class="nav-link active">
+                <i class="fas fa-plus-circle"></i> สร้าง QR Code
+            </a>
+            <a href="scanner.html" class="nav-link">
+                <i class="fas fa-camera"></i> อ่าน QR Code
+            </a>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="card">
+                <h2><i class="fas fa-edit"></i> สร้าง QR Code ของคุณ</h2>
+                <p class="card-description">ป้อนลิงก์หรือข้อความที่ต้องการแปลงเป็น QR Code</p>
+                
+                <div class="input-group">
+                    <input type="text" id="input" class="input-field" 
+                           placeholder="ตัวอย่าง: https://www.example.com หรือ ข้อความใดๆ..." autofocus>
+                    <button id="btn" class="btn-primary">
+                        <i class="fas fa-bolt"></i> สร้าง QR Code
+                    </button>
+                </div>
+            </div>
+
+            <!-- QR Result -->
+            <div class="card" id="result-section">
+                <h2><i class="fas fa-qrcode"></i> QR Code ของคุณ</h2>
+                <div id="QR" class="qr-container">
+                    <div class="placeholder">
+                        <i class="fas fa-qrcode placeholder-icon"></i>
+                        <p>QR Code จะปรากฏที่นี่หลังจากคุณป้อนข้อมูล</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Instructions -->
+            <div class="card">
+                <h2><i class="fas fa-info-circle"></i> วิธีใช้งาน</h2>
+                <div style="margin-top: 15px;">
+                    <p>1. ป้อนลิงก์หรือข้อความในช่องด้านบน</p>
+                    <p>2. คลิกปุ่ม "สร้าง QR Code"</p>
+                    <p>3. คลิกขวาที่ QR Code แล้วเลือก "บันทึกรูปภาพ" เพื่อดาวน์โหลด</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>EZ QR Tools - สร้างและอ่าน QR Code ฟรี | <span id="year"></span></p>
+        </footer>
+    </div>
+
     <script>
-        const input = document.getElementById("input");
-        const btn = document.getElementById("btn");
-        const QR = document.getElementById("QR");
-        btn.addEventListener("click",()=>{
-            url = `https://api.qrserver.com/v1/create-qr-code/?data=${input.value}&size=400x400`
-            QR.innerHTML = (input.value.length <1) ? '<h2 class="text-white">!กรุณาใส่ข้อความเพื่อสร้าง QRcoed</h2>':`<img class="p-2 shadow qrcode-img" src="${url}" id="qrcode">`
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set current year
+            document.getElementById('year').textContent = new Date().getFullYear();
+            
+            // Theme switching
+            const themeBtns = document.querySelectorAll('.theme-btn');
+            themeBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const theme = this.getAttribute('data-theme');
+                    
+                    // Update active button
+                    themeBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Apply theme to body
+                    document.body.className = '';
+                    if (theme === 'light') {
+                        document.body.classList.add('light-theme');
+                    }
+                    
+                    // Save to localStorage
+                    localStorage.setItem('qr-theme', theme);
+                });
+            });
+            
+            // Load saved theme
+            const savedTheme = localStorage.getItem('qr-theme') || 'dark';
+            if (savedTheme === 'light') {
+                document.body.classList.add('light-theme');
+                document.querySelector('[data-theme="light"]').classList.add('active');
+                document.querySelector('[data-theme="dark"]').classList.remove('active');
+            }
+            
+            // QR Code generation
+            const input = document.getElementById("input");
+            const btn = document.getElementById("btn");
+            const QR = document.getElementById("QR");
+            
+            btn.addEventListener("click", generateQR);
+            input.addEventListener("keypress", function(e) {
+                if (e.key === "Enter") generateQR();
+            });
+            
+            function generateQR() {
+                if (input.value.trim().length < 1) {
+                    QR.innerHTML = `
+                        <div class="error">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <h3>กรุณาป้อนข้อความหรือลิงก์เพื่อสร้าง QR Code</h3>
+                        </div>`;
+                    return;
+                }
+                
+                const encodedText = encodeURIComponent(input.value.trim());
+                const url = `https://api.qrserver.com/v1/create-qr-code/?data=${encodedText}&size=250x250&margin=10&format=png`;
+                
+                QR.innerHTML = `
+                    <div class="qr-success">
+                        <img class="qrcode-img" src="${url}" alt="QR Code">
+                        <p class="qr-text">${input.value.length > 40 ? input.value.substring(0, 40) + '...' : input.value}</p>
+                    </div>`;
+            }
+            
+            // Focus on input field
+            input.focus();
         });
     </script>
 </body>
