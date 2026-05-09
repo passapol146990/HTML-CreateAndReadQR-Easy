@@ -6,7 +6,6 @@
     <link rel="icon" href="icon.png" type="image/x-icon">
     <title>Create And Scanner QR Code Easy - สร้าง QR Code</title>
     <style>
-        /* Base Styles */
         * {
             margin: 0;
             padding: 0;
@@ -271,7 +270,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <!-- Theme Controls -->
     <div class="theme-controls">
         <button class="theme-btn active" data-theme="dark">
             <i class="fas fa-moon"></i> Dark
@@ -281,9 +279,7 @@
         </button>
     </div>
 
-    <!-- Main Container -->
     <div class="container">
-        <!-- Navigation -->
         <nav class="nav">
             <a href="index.html" class="nav-link">
                 <i class="fas fa-plus-circle"></i> สร้าง QR Code
@@ -293,13 +289,11 @@
             </a>
         </nav>
 
-        <!-- Main Content -->
         <main class="main-content">
             <div class="card">
                 <h2><i class="fas fa-camera"></i> สแกน QR Code</h2>
                 <p class="card-description">เปิดกล้องหรืออัปโหลดรูปภาพเพื่ออ่าน QR Code</p>
                 
-                <!-- Scanner Area -->
                 <div class="scanner-area" id="scanner-area">
                     <div class="scanner-placeholder" id="scanner-placeholder">
                         <i class="fas fa-camera"></i>
@@ -323,7 +317,6 @@
                 </div>
             </div>
 
-            <!-- Scan Result -->
             <div class="card">
                 <h2><i class="fas fa-search"></i> ผลการสแกน</h2>
                 <div class="result-display" id="result-display">
@@ -343,7 +336,6 @@
                 </div>
             </div>
 
-            <!-- Instructions -->
             <div class="card">
                 <h2><i class="fas fa-info-circle"></i> วิธีสแกน QR Code</h2>
                 <div style="margin-top: 15px;">
@@ -355,42 +347,34 @@
             </div>
         </main>
 
-        <!-- Footer -->
         <footer class="footer">
             <p>EZ QR Tools - สร้างและอ่าน QR Code ฟรี | <span id="year"></span></p>
         </footer>
     </div>
 
-    <!-- Include jsQR library -->
     <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            // Set current year
             document.getElementById('year').textContent = new Date().getFullYear();
             
-            // Theme switching
             const themeBtns = document.querySelectorAll('.theme-btn');
             themeBtns.forEach(btn => {
                 btn.addEventListener('click', function() {
                     const theme = this.getAttribute('data-theme');
                     
-                    // Update active button
                     themeBtns.forEach(b => b.classList.remove('active'));
                     this.classList.add('active');
                     
-                    // Apply theme to body
                     document.body.className = '';
                     if (theme === 'light') {
                         document.body.classList.add('light-theme');
                     }
                     
-                    // Save to localStorage
                     localStorage.setItem('qr-theme', theme);
                 });
             });
             
-            // Load saved theme
             const savedTheme = localStorage.getItem('qr-theme') || 'dark';
             if (savedTheme === 'light') {
                 document.body.classList.add('light-theme');
@@ -398,7 +382,6 @@
                 document.querySelector('[data-theme="dark"]').classList.remove('active');
             }
             
-            // Scanner elements
             const video = document.getElementById('scanner-video');
             const canvas = document.getElementById('scanner-canvas');
             const startBtn = document.getElementById('start-camera');
@@ -414,7 +397,6 @@
             let stream = null;
             let scanning = false;
             
-            // Start camera
             startBtn.addEventListener('click', async function() {
                 try {
                     stream = await navigator.mediaDevices.getUserMedia({ 
@@ -446,7 +428,6 @@
                 }
             });
             
-            // Stop camera
             stopBtn.addEventListener('click', function() {
                 if (stream) {
                     stream.getTracks().forEach(track => track.stop());
@@ -462,7 +443,6 @@
                 }
             });
             
-            // Upload image
             uploadBtn.addEventListener('click', function() {
                 uploadInput.click();
             });
@@ -497,7 +477,6 @@
                             copyBtn.disabled = true;
                         }
                         
-                        // Show the scanned image
                         scannerPlaceholder.style.display = 'none';
                         canvas.style.display = 'block';
                     };
@@ -506,7 +485,6 @@
                 reader.readAsDataURL(file);
             });
             
-            // Scan frame for QR codes
             function scanFrame() {
                 if (!scanning) return;
                 
@@ -529,7 +507,6 @@
                 requestAnimationFrame(scanFrame);
             }
             
-            // Show result
             function showResult(data) {
                 resultDisplay.innerHTML = `
                     <div style="text-align: center;">
@@ -551,7 +528,6 @@
                 copyBtn.dataset.text = data;
             }
             
-            // Copy result
             copyBtn.addEventListener('click', function() {
                 const text = this.dataset.text;
                 if (text) {
@@ -565,7 +541,6 @@
                 }
             });
             
-            // Clear result
             clearBtn.addEventListener('click', function() {
                 resultDisplay.innerHTML = `
                     <p style="text-align: center; opacity: 0.7;">
@@ -575,7 +550,6 @@
                 
                 copyBtn.disabled = true;
                 
-                // Reset scanner display
                 if (stream) {
                     scannerPlaceholder.style.display = 'none';
                     video.style.display = 'block';
@@ -584,7 +558,6 @@
                     canvas.style.display = 'none';
                 }
                 
-                // Clear file input
                 uploadInput.value = '';
             });
         });

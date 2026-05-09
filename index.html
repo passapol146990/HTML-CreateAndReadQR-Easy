@@ -298,7 +298,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <!-- Theme Controls -->
+    <div style="display: none;">
+        <img src="icon.png" alt="icon" width="150">
+    </div>
     <div class="theme-controls">
         <button class="theme-btn active" data-theme="dark">
             <i class="fas fa-moon"></i> Dark
@@ -308,9 +310,7 @@
         </button>
     </div>
 
-    <!-- Main Container -->
     <div class="container">
-        <!-- Navigation -->
         <nav class="nav">
             <a href="index.html" class="nav-link active">
                 <i class="fas fa-plus-circle"></i> สร้าง QR Code
@@ -320,7 +320,6 @@
             </a>
         </nav>
 
-        <!-- Main Content -->
         <main class="main-content">
             <div class="card">
                 <h2><i class="fas fa-edit"></i> สร้าง QR Code ของคุณ</h2>
@@ -335,7 +334,6 @@
                 </div>
             </div>
 
-            <!-- QR Result -->
             <div class="card" id="result-section">
                 <h2><i class="fas fa-qrcode"></i> QR Code ของคุณ</h2>
                 <div id="QR" class="qr-container">
@@ -346,7 +344,6 @@
                 </div>
             </div>
 
-            <!-- Instructions -->
             <div class="card">
                 <h2><i class="fas fa-info-circle"></i> วิธีใช้งาน</h2>
                 <div style="margin-top: 15px;">
@@ -357,7 +354,6 @@
             </div>
         </main>
 
-        <!-- Footer -->
         <footer class="footer">
             <p>EZ QR Tools - สร้างและอ่าน QR Code ฟรี | <span id="year"></span></p>
         </footer>
@@ -365,31 +361,24 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            // Set current year
             document.getElementById('year').textContent = new Date().getFullYear();
             
-            // Theme switching
             const themeBtns = document.querySelectorAll('.theme-btn');
             themeBtns.forEach(btn => {
                 btn.addEventListener('click', function() {
                     const theme = this.getAttribute('data-theme');
                     
-                    // Update active button
                     themeBtns.forEach(b => b.classList.remove('active'));
                     this.classList.add('active');
                     
-                    // Apply theme to body
                     document.body.className = '';
                     if (theme === 'light') {
                         document.body.classList.add('light-theme');
                     }
                     
-                    // Save to localStorage
                     localStorage.setItem('qr-theme', theme);
                 });
             });
-            
-            // Load saved theme
             const savedTheme = localStorage.getItem('qr-theme') || 'dark';
             if (savedTheme === 'light') {
                 document.body.classList.add('light-theme');
@@ -397,7 +386,6 @@
                 document.querySelector('[data-theme="dark"]').classList.remove('active');
             }
             
-            // QR Code generation
             const input = document.getElementById("input");
             const btn = document.getElementById("btn");
             const QR = document.getElementById("QR");
@@ -427,7 +415,6 @@
                     </div>`;
             }
             
-            // Focus on input field
             input.focus();
         });
     </script>
