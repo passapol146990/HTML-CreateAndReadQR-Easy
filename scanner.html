@@ -1,387 +1,208 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="icon.png" type="image/x-icon">
-    <title>Create And Scanner QR Code Easy - สร้าง QR Code</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+    <meta name="description" content="อ่าน QR Code จากกล้องหรือไฟล์รูปภาพได้ฟรี รองรับทั้งมือถือและคอมพิวเตอร์">
+    <meta name="theme-color" content="#07080d">
+    <link rel="icon" href="qr-icon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <title>อ่าน QR Code — EZ QR Tools</title>
 
-        body {
-            min-height: 100vh;
-            background-color: #121212;
-            color: #ffffff;
-            transition: all 0.3s ease;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-
-        /* Theme Controls */
-        .theme-controls {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            margin-bottom: 20px;
-            padding: 10px;
-        }
-
-        .theme-btn {
-            padding: 8px 16px;
-            border: none;
-            border-radius: 5px;
-            background-color: #333;
-            color: white;
-            cursor: pointer;
-            font-weight: 500;
-        }
-
-        .theme-btn.active {
-            background-color: #4CAF50;
-        }
-
-        /* Header */
-        .header {
-            text-align: center;
-            margin-bottom: 30px;
-            padding: 20px 0;
-        }
-
-        .header h1 {
-            font-size: 2.2rem;
-            margin-bottom: 10px;
-            color: #4CAF50;
-        }
-
-        .subtitle {
-            font-size: 1.1rem;
-            opacity: 0.8;
-        }
-
-        /* Navigation */
-        .nav {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            margin-bottom: 30px;
-        }
-
-        .nav-link {
-            padding: 10px 25px;
-            border-radius: 5px;
-            text-decoration: none;
-            font-weight: 600;
-            background-color: #333;
-            color: white;
-        }
-
-        .nav-link.active {
-            background-color: #4CAF50;
-        }
-
-        /* Card Styles */
-        .card {
-            background-color: #1e1e1e;
-            border-radius: 10px;
-            padding: 25px;
-            margin-bottom: 25px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-        }
-
-        .card h2 {
-            font-size: 1.5rem;
-            margin-bottom: 15px;
-            color: #4CAF50;
-        }
-
-        .card-description {
-            margin-bottom: 20px;
-            opacity: 0.9;
-        }
-
-        /* Scanner Area */
-        .scanner-area {
-            width: 100%;
-            height: 300px;
-            border-radius: 10px;
-            overflow: hidden;
-            margin-bottom: 20px;
-            position: relative;
-            background-color: #2d2d2d;
-            border: 2px dashed #444;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .scanner-placeholder {
-            text-align: center;
-            padding: 20px;
-        }
-
-        .scanner-placeholder i {
-            font-size: 3rem;
-            margin-bottom: 10px;
-            color: #666;
-        }
-
-        .scanner-video, .scanner-canvas {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        /* Buttons */
-        .btn-primary {
-            padding: 12px 25px;
-            border: none;
-            border-radius: 5px;
-            background-color: #4CAF50;
-            color: white;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            margin: 5px;
-        }
-
-        .btn-primary:hover {
-            background-color: #45a049;
-        }
-
-        .btn-secondary {
-            padding: 10px 20px;
-            border: none;
-            border-radius: 5px;
-            background-color: #333;
-            color: white;
-            font-size: 0.9rem;
-            cursor: pointer;
-            margin: 5px;
-        }
-
-        .btn-secondary:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-
-        /* Controls */
-        .scanner-controls {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 20px;
-        }
-
-        /* Result Display */
-        .result-display {
-            min-height: 150px;
-            background-color: #2d2d2d;
-            border-radius: 10px;
-            padding: 20px;
-            margin: 20px 0;
-            word-break: break-all;
-        }
-
-        /* Footer */
-        .footer {
-            text-align: center;
-            padding: 20px 0;
-            margin-top: 30px;
-            border-top: 1px solid #333;
-            opacity: 0.8;
-        }
-
-        /* Light Theme Styles */
-        body.light-theme {
-            background-color: #f5f5f5;
-            color: #333;
-        }
-
-        body.light-theme .card {
-            background-color: white;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-
-        body.light-theme .scanner-area {
-            background-color: #f9f9f9;
-            border: 2px dashed #ddd;
-        }
-
-        body.light-theme .result-display {
-            background-color: #f9f9f9;
-        }
-
-        body.light-theme .btn-secondary {
-            background-color: #e0e0e0;
-            color: #333;
-        }
-
-        body.light-theme .nav-link {
-            background-color: #e0e0e0;
-            color: #333;
-        }
-
-        body.light-theme .theme-btn {
-            background-color: #e0e0e0;
-            color: #333;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .container {
-                padding: 15px;
-            }
-            
-            .header h1 {
-                font-size: 1.8rem;
-            }
-            
-            .nav {
-                flex-direction: column;
-                align-items: center;
-            }
-            
-            .scanner-controls {
-                flex-direction: column;
-                align-items: center;
-            }
-            
-            .scanner-controls button {
-                width: 100%;
-                max-width: 300px;
-            }
-            
-            .scanner-area {
-                height: 250px;
-            }
-        }
-    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="theme.css">
+
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('qr-theme') || 'dark';
+                document.documentElement.setAttribute('data-theme', t);
+            } catch (e) {}
+        })();
+    </script>
 </head>
 <body>
-    <div class="theme-controls">
-        <button class="theme-btn active" data-theme="dark">
-            <i class="fas fa-moon"></i> Dark
-        </button>
-        <button class="theme-btn" data-theme="light">
-            <i class="fas fa-sun"></i> Light
-        </button>
+    <div class="bg-aurora" aria-hidden="true">
+        <div class="bg-grid"></div>
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
     </div>
 
-    <div class="container">
-        <nav class="nav">
-            <a href="index.html" class="nav-link">
-                <i class="fas fa-plus-circle"></i> สร้าง QR Code
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="index.html">
+                <span class="brand-mark"><img src="qr-icon.svg" alt="" width="34" height="34"></span>
+                <span class="brand-name">EZ <em>QR</em> Tools</span>
             </a>
-            <a href="scanner.html" class="nav-link active">
-                <i class="fas fa-camera"></i> อ่าน QR Code
-            </a>
-        </nav>
 
-        <main class="main-content">
-            <div class="card">
-                <h2><i class="fas fa-camera"></i> สแกน QR Code</h2>
-                <p class="card-description">เปิดกล้องหรืออัปโหลดรูปภาพเพื่ออ่าน QR Code</p>
-                
-                <div class="scanner-area" id="scanner-area">
-                    <div class="scanner-placeholder" id="scanner-placeholder">
-                        <i class="fas fa-camera"></i>
-                        <p>คลิกปุ่มด้านล่างเพื่อเริ่มใช้กล้อง</p>
-                    </div>
-                    <video id="scanner-video" style="display: none;"></video>
-                    <canvas id="scanner-canvas" style="display: none;"></canvas>
+            <nav class="tabs" aria-label="เมนูหลัก">
+                <a href="index.html" class="tab">
+                    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 3.4l1.75 4.45 4.45 1.75-4.45 1.75L11 15.8 9.25 11.35 4.8 9.6l4.45-1.75z"/><path d="M18.2 14.4l.75 2 2 .75-2 .75-.75 2-.75-2-2-.75 2-.75z"/></svg> สร้าง QR
+                </a>
+                <a href="scanner.html" class="tab active" aria-current="page">
+                    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5V6.5A2.5 2.5 0 0 1 6.5 4h3M14.5 4h3A2.5 2.5 0 0 1 20 6.5v3M20 14.5v3a2.5 2.5 0 0 1-2.5 2.5h-3M9.5 20h-3A2.5 2.5 0 0 1 4 17.5v-3"/><path d="M4 12h16"/></svg> อ่าน QR
+                </a>
+            </nav>
+
+            <button id="theme-toggle" class="theme-toggle" type="button"
+                    aria-label="สลับโหมดสว่าง/มืด" title="สลับโหมดสว่าง/มืด">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="page">
+        <section class="hero">
+            <span class="eyebrow"><i class="fas fa-camera"></i> สแกนสดจากกล้อง หรืออัปโหลดรูป</span>
+            <h1>อ่าน QR Code <span class="grad-text">ได้ทันที</span></h1>
+            <p>เปิดกล้องแล้วส่องไปที่ QR Code หรืออัปโหลดรูปภาพที่ต้องการอ่าน ผลลัพธ์จะแสดงให้คัดลอกได้ทันที</p>
+        </section>
+
+        <section class="card scan-card">
+            <div class="card-head">
+                <h2><i class="fas fa-expand"></i> กล้องสแกน</h2>
+                <span class="badge" id="status-badge">ไม่ได้ใช้งาน</span>
+            </div>
+            <p class="card-description">อนุญาตการเข้าถึงกล้องเมื่อระบบขอ หรือเลือกอัปโหลดรูปภาพแทน</p>
+
+            <div class="scan-viewport" id="scan-viewport">
+                <div class="scan-placeholder" id="scan-placeholder">
+                    <span class="placeholder-icon"><i class="fas fa-camera"></i></span>
+                    <p>กล้องยังไม่ทำงาน<br>กดปุ่มด้านล่างเพื่อเริ่มสแกน</p>
                 </div>
-                
-                <div class="scanner-controls">
-                    <button id="start-camera" class="btn-primary">
-                        <i class="fas fa-video"></i> เริ่มใช้กล้อง
-                    </button>
-                    <button id="stop-camera" class="btn-secondary" disabled>
-                        <i class="fas fa-stop"></i> หยุดกล้อง
-                    </button>
-                    <button id="upload-btn" class="btn-primary">
-                        <i class="fas fa-upload"></i> อัปโหลดรูป
-                    </button>
-                    <input type="file" id="upload-input" accept="image/*" style="display: none;">
+                <video id="scanner-video" class="scanner-video" playsinline muted></video>
+                <canvas id="scanner-canvas" class="scanner-canvas"></canvas>
+                <div class="scan-overlay" id="scan-overlay" aria-hidden="true">
+                    <span class="scan-corner tl"></span>
+                    <span class="scan-corner tr"></span>
+                    <span class="scan-corner bl"></span>
+                    <span class="scan-corner br"></span>
+                    <span class="scan-laser"></span>
                 </div>
             </div>
 
-            <div class="card">
-                <h2><i class="fas fa-search"></i> ผลการสแกน</h2>
-                <div class="result-display" id="result-display">
-                    <p style="text-align: center; opacity: 0.7;">
-                        <i class="fas fa-qrcode" style="font-size: 2rem; margin-bottom: 10px; display: block;"></i>
-                        ผลการสแกน QR Code จะปรากฏที่นี่
-                    </p>
-                </div>
-                
-                <div class="scanner-controls">
-                    <button id="copy-btn" class="btn-secondary" disabled>
-                        <i class="fas fa-copy"></i> คัดลอก
-                    </button>
-                    <button id="clear-btn" class="btn-primary">
-                        <i class="fas fa-trash"></i> ล้างผล
-                    </button>
+            <div class="scanner-controls">
+                <button id="start-camera" class="btn btn-primary" type="button">
+                    <i class="fas fa-video"></i> เริ่มใช้กล้อง
+                </button>
+                <button id="stop-camera" class="btn btn-secondary" type="button" disabled>
+                    <i class="fas fa-stop"></i> หยุดกล้อง
+                </button>
+                <button id="upload-btn" class="btn btn-secondary" type="button">
+                    <i class="fas fa-upload"></i> อัปโหลดรูป
+                </button>
+                <input type="file" id="upload-input" accept="image/*" class="sr-only" tabindex="-1">
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card-head">
+                <h2><i class="fas fa-clipboard-list"></i> ผลการสแกน</h2>
+            </div>
+            <p class="card-description">คัดลอกผลลัพธ์ที่อ่านได้ หรือเปิดลิงก์ถ้าเป็น URL</p>
+
+            <div class="result-display" id="result-display" aria-live="polite">
+                <div class="result-empty">
+                    <span class="placeholder-icon"><i class="fas fa-qrcode"></i></span>
+                    <p>ผลการสแกน QR Code จะปรากฏที่นี่</p>
                 </div>
             </div>
 
-            <div class="card">
-                <h2><i class="fas fa-info-circle"></i> วิธีสแกน QR Code</h2>
-                <div style="margin-top: 15px;">
-                    <p>1. คลิก "เริ่มใช้กล้อง" เพื่อเปิดกล้อง</p>
-                    <p>2. นำกล้องไป对准 QR Code</p>
-                    <p>3. หรือคลิก "อัปโหลดรูป" เพื่อเลือกไฟล์รูปภาพ</p>
-                    <p>4. คลิก "คัดลอก" เพื่อคัดลอกผลลัพธ์</p>
+            <div class="scanner-controls">
+                <button id="open-btn" class="btn btn-secondary" type="button" disabled>
+                    <i class="fas fa-arrow-up-right-from-square"></i> เปิดลิงก์
+                </button>
+                <button id="copy-btn" class="btn btn-primary" type="button" disabled>
+                    <i class="fas fa-copy"></i> คัดลอก
+                </button>
+                <button id="clear-btn" class="btn btn-secondary" type="button">
+                    <i class="fas fa-trash"></i> ล้างผล
+                </button>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card-head">
+                <h2><i class="fas fa-list-ol"></i> วิธีสแกน QR Code</h2>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-num">1</div>
+                    <h3>เปิดกล้อง</h3>
+                    <p>กด “เริ่มใช้กล้อง” แล้วอนุญาตการเข้าถึงกล้อง</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">2</div>
+                    <h3>ส่องหรืออัปโหลด</h3>
+                    <p>วาง QR Code ให้อยู่ในกรอบ หรือเลือกไฟล์รูปภาพ</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">3</div>
+                    <h3>คัดลอกผลลัพธ์</h3>
+                    <p>กด “คัดลอก” หรือ “เปิดลิงก์” ตามที่ต้องการ</p>
                 </div>
             </div>
-        </main>
+        </section>
 
         <footer class="footer">
-            <p>EZ QR Tools - สร้างและอ่าน QR Code ฟรี | <span id="year"></span></p>
+            <span>EZ QR Tools</span>
+            <span class="dot" aria-hidden="true"></span>
+            <span>สร้างและอ่าน QR Code ฟรี</span>
+            <span class="dot" aria-hidden="true"></span>
+            <span>&copy; <span id="year"></span></span>
         </footer>
-    </div>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             document.getElementById('year').textContent = new Date().getFullYear();
-            
-            const themeBtns = document.querySelectorAll('.theme-btn');
-            themeBtns.forEach(btn => {
-                btn.addEventListener('click', function() {
-                    const theme = this.getAttribute('data-theme');
-                    
-                    themeBtns.forEach(b => b.classList.remove('active'));
-                    this.classList.add('active');
-                    
-                    document.body.className = '';
-                    if (theme === 'light') {
-                        document.body.classList.add('light-theme');
-                    }
-                    
-                    localStorage.setItem('qr-theme', theme);
-                });
-            });
-            
-            const savedTheme = localStorage.getItem('qr-theme') || 'dark';
-            if (savedTheme === 'light') {
-                document.body.classList.add('light-theme');
-                document.querySelector('[data-theme="light"]').classList.add('active');
-                document.querySelector('[data-theme="dark"]').classList.remove('active');
+
+            /* ---------- Theme ---------- */
+            const root = document.documentElement;
+            const themeToggle = document.getElementById('theme-toggle');
+
+            function paintThemeToggle() {
+                const dark = root.getAttribute('data-theme') !== 'light';
+                themeToggle.innerHTML = dark
+                    ? '<i class="fas fa-moon"></i>'
+                    : '<i class="fas fa-sun"></i>';
             }
-            
+
+            paintThemeToggle();
+
+            themeToggle.addEventListener('click', function () {
+                const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+                root.setAttribute('data-theme', next);
+                try { localStorage.setItem('qr-theme', next); } catch (e) {}
+                paintThemeToggle();
+            });
+
+            /* ---------- Toast ---------- */
+            const toast = document.getElementById('toast');
+            let toastTimer;
+
+            function showToast(message, icon) {
+                toast.innerHTML = '<i class="fas ' + (icon || 'fa-check-circle') + '"></i><span></span>';
+                toast.querySelector('span').textContent = message;
+                toast.classList.add('is-visible');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () {
+                    toast.classList.remove('is-visible');
+                }, 2200);
+            }
+
+            /* ---------- Elements ---------- */
             const video = document.getElementById('scanner-video');
             const canvas = document.getElementById('scanner-canvas');
             const startBtn = document.getElementById('start-camera');
@@ -390,176 +211,237 @@
             const uploadInput = document.getElementById('upload-input');
             const resultDisplay = document.getElementById('result-display');
             const copyBtn = document.getElementById('copy-btn');
+            const openBtn = document.getElementById('open-btn');
             const clearBtn = document.getElementById('clear-btn');
-            const scannerPlaceholder = document.getElementById('scanner-placeholder');
+            const placeholder = document.getElementById('scan-placeholder');
+            const overlay = document.getElementById('scan-overlay');
+            const statusBadge = document.getElementById('status-badge');
             const ctx = canvas.getContext('2d');
-            
+
             let stream = null;
             let scanning = false;
-            
-            startBtn.addEventListener('click', async function() {
+            let lastData = '';
+            let lastIsUrl = false;
+
+            function setBadge(text, variant) {
+                statusBadge.textContent = text;
+                statusBadge.className = 'badge' + (variant ? ' ' + variant : '');
+            }
+
+            function showVideo() {
+                placeholder.style.display = 'none';
+                video.classList.add('is-visible');
+                canvas.classList.remove('is-visible');
+                overlay.classList.add('is-visible');
+            }
+
+            function showCanvas() {
+                placeholder.style.display = 'none';
+                video.classList.remove('is-visible');
+                canvas.classList.add('is-visible');
+                overlay.classList.remove('is-visible');
+            }
+
+            function showPlaceholder() {
+                placeholder.style.display = 'flex';
+                video.classList.remove('is-visible');
+                canvas.classList.remove('is-visible');
+                overlay.classList.remove('is-visible');
+            }
+
+            function renderEmpty(message) {
+                resultDisplay.innerHTML = `
+                    <div class="result-empty">
+                        <span class="placeholder-icon"><i class="fas fa-qrcode"></i></span>
+                        <p>${message || 'ผลการสแกน QR Code จะปรากฏที่นี่'}</p>
+                    </div>`;
+                copyBtn.disabled = true;
+                openBtn.disabled = true;
+                lastData = '';
+            }
+
+            function renderError(title, detail) {
+                resultDisplay.innerHTML = `
+                    <div class="notice notice-error">
+                        <i class="fas fa-circle-exclamation"></i>
+                        <strong>${title}</strong>
+                        <span>${detail}</span>
+                    </div>`;
+                copyBtn.disabled = true;
+                openBtn.disabled = true;
+                lastData = '';
+            }
+
+            function isUrl(text) {
+                return /^(https?:\/\/|mailto:|tel:)/i.test(text.trim());
+            }
+
+            function showResult(data) {
+                lastData = data;
+                lastIsUrl = isUrl(data);
+
+                resultDisplay.innerHTML = `
+                    <div class="result-ok">
+                        <span class="result-status"><i class="fas fa-circle-check"></i> พบ QR Code</span>
+                        <div class="result-value"></div>
+                    </div>`;
+                resultDisplay.querySelector('.result-value').textContent = data;
+
+                copyBtn.disabled = false;
+                openBtn.disabled = !lastIsUrl;
+                setBadge('อ่านสำเร็จ', 'badge-ok');
+            }
+
+            /* ---------- Camera ---------- */
+            startBtn.addEventListener('click', async function () {
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    setBadge('ไม่รองรับ', 'badge-error');
+                    renderError('เบราว์เซอร์ไม่รองรับกล้อง', 'กรุณาใช้เบราว์เซอร์รุ่นใหม่ หรืออัปโหลดรูปภาพแทน');
+                    return;
+                }
+
                 try {
-                    stream = await navigator.mediaDevices.getUserMedia({ 
-                        video: { facingMode: "environment" } 
+                    stream = await navigator.mediaDevices.getUserMedia({
+                        video: { facingMode: { ideal: 'environment' } }
                     });
-                    
+
                     video.srcObject = stream;
-                    video.play();
-                    
-                    scannerPlaceholder.style.display = 'none';
-                    video.style.display = 'block';
-                    
+                    await video.play();
+
+                    showVideo();
                     startBtn.disabled = true;
                     stopBtn.disabled = false;
-                    
-                    resultDisplay.innerHTML = '<p style="color: #4CAF50;"><i class="fas fa-search"></i> กำลังสแกน... นำกล้องไป对准 QR Code</p>';
-                    
+                    setBadge('กำลังสแกน', 'badge-live');
+
+                    renderEmpty('กำลังสแกน... นำ QR Code เข้ามาในกรอบ');
+
                     scanning = true;
-                    scanFrame();
-                    
+                    requestAnimationFrame(scanFrame);
                 } catch (error) {
                     console.error('Error accessing camera:', error);
-                    resultDisplay.innerHTML = `
-                        <div style="color: #f44336; text-align: center;">
-                            <i class="fas fa-exclamation-triangle"></i>
-                            <h3>ไม่สามารถเข้าถึงกล้องได้</h3>
-                            <p>กรุณาอนุญาตการเข้าถึงกล้องหรืออัปโหลดรูปภาพแทน</p>
-                        </div>`;
+                    setBadge('เปิดกล้องไม่ได้', 'badge-error');
+                    renderError('ไม่สามารถเข้าถึงกล้องได้', 'กรุณาอนุญาตการเข้าถึงกล้อง หรืออัปโหลดรูปภาพแทน');
                 }
             });
-            
-            stopBtn.addEventListener('click', function() {
+
+            function stopCamera() {
                 if (stream) {
-                    stream.getTracks().forEach(track => track.stop());
+                    stream.getTracks().forEach(function (track) { track.stop(); });
+                    stream = null;
                     video.srcObject = null;
-                    
-                    scannerPlaceholder.style.display = 'flex';
-                    video.style.display = 'none';
-                    
-                    startBtn.disabled = false;
-                    stopBtn.disabled = true;
-                    
-                    scanning = false;
                 }
+                scanning = false;
+                startBtn.disabled = false;
+                stopBtn.disabled = true;
+                setBadge('ไม่ได้ใช้งาน');
+                showPlaceholder();
+            }
+
+            stopBtn.addEventListener('click', function () {
+                stopCamera();
+                renderEmpty();
             });
-            
-            uploadBtn.addEventListener('click', function() {
+
+            /* ---------- Upload ---------- */
+            uploadBtn.addEventListener('click', function () {
                 uploadInput.click();
             });
-            
-            uploadInput.addEventListener('change', function(event) {
-                const file = event.target.files[0];
+
+            uploadInput.addEventListener('change', function (event) {
+                const file = event.target.files && event.target.files[0];
                 if (!file) return;
-                
+
+                if (stream) stopCamera();
+
                 const reader = new FileReader();
-                reader.onload = function(e) {
+                reader.onload = function (e) {
                     const img = new Image();
-                    img.onload = function() {
+                    img.onload = function () {
                         canvas.width = img.width;
                         canvas.height = img.height;
-                        
                         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                        
+
+                        showCanvas();
+
                         const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
                         const code = jsQR(imageData.data, imageData.width, imageData.height, {
-                            inversionAttempts: "dontInvert",
+                            inversionAttempts: 'attemptBoth'
                         });
-                        
+
                         if (code) {
                             showResult(code.data);
                         } else {
-                            resultDisplay.innerHTML = `
-                                <div style="color: #f44336; text-align: center;">
-                                    <i class="fas fa-exclamation-triangle"></i>
-                                    <h3>ไม่พบ QR Code ในภาพ</h3>
-                                    <p>กรุณาลองใช้รูปภาพอื่นที่มี QR Code ชัดเจน</p>
-                                </div>`;
-                            copyBtn.disabled = true;
+                            setBadge('ไม่พบ QR', 'badge-error');
+                            renderError('ไม่พบ QR Code ในภาพ', 'ลองใช้รูปที่ชัดเจนขึ้น หรือครอปให้ QR Code อยู่ตรงกลาง');
                         }
-                        
-                        scannerPlaceholder.style.display = 'none';
-                        canvas.style.display = 'block';
+                    };
+                    img.onerror = function () {
+                        setBadge('ไฟล์ผิดพลาด', 'badge-error');
+                        renderError('เปิดไฟล์รูปภาพไม่ได้', 'กรุณาเลือกไฟล์รูปภาพรูปแบบอื่น');
                     };
                     img.src = e.target.result;
                 };
                 reader.readAsDataURL(file);
             });
-            
+
+            /* ---------- Live scan loop ---------- */
             function scanFrame() {
                 if (!scanning) return;
-                
+
                 if (video.readyState === video.HAVE_ENOUGH_DATA) {
-                    canvas.height = video.videoHeight;
                     canvas.width = video.videoWidth;
-                    
+                    canvas.height = video.videoHeight;
                     ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-                    
+
                     const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
                     const code = jsQR(imageData.data, imageData.width, imageData.height, {
-                        inversionAttempts: "dontInvert",
+                        inversionAttempts: 'dontInvert'
                     });
-                    
+
                     if (code) {
+                        stopCamera();
                         showResult(code.data);
+                        return;
                     }
                 }
-                
+
                 requestAnimationFrame(scanFrame);
             }
-            
-            function showResult(data) {
-                resultDisplay.innerHTML = `
-                    <div style="text-align: center;">
-                        <div style="color: #4CAF50; margin-bottom: 10px;">
-                            <i class="fas fa-check-circle"></i>
-                            <h3>พบ QR Code!</h3>
-                        </div>
-                        <div style="background-color: #1e1e1e; padding: 15px; border-radius: 5px; margin: 15px 0;">
-                            <p style="word-break: break-all; font-family: monospace;">${data}</p>
-                        </div>
-                        <p style="opacity: 0.8; font-size: 0.9rem;">
-                            คลิกปุ่ม "คัดลอก" เพื่อคัดลอกข้อความนี้
-                        </p>
-                    </div>`;
-                
-                copyBtn.disabled = false;
-                
-                // Store data for copying
-                copyBtn.dataset.text = data;
-            }
-            
-            copyBtn.addEventListener('click', function() {
-                const text = this.dataset.text;
-                if (text) {
-                    navigator.clipboard.writeText(text).then(() => {
-                        const originalText = copyBtn.innerHTML;
-                        copyBtn.innerHTML = '<i class="fas fa-check"></i> คัดลอกแล้ว!';
-                        setTimeout(() => {
-                            copyBtn.innerHTML = originalText;
-                        }, 2000);
-                    });
-                }
+
+            /* ---------- Result actions ---------- */
+            copyBtn.addEventListener('click', function () {
+                if (!lastData) return;
+                navigator.clipboard.writeText(lastData).then(function () {
+                    showToast('คัดลอกผลลัพธ์แล้ว', 'fa-check-circle');
+                }).catch(function () {
+                    showToast('คัดลอกไม่สำเร็จ', 'fa-circle-exclamation');
+                });
             });
-            
-            clearBtn.addEventListener('click', function() {
-                resultDisplay.innerHTML = `
-                    <p style="text-align: center; opacity: 0.7;">
-                        <i class="fas fa-qrcode" style="font-size: 2rem; margin-bottom: 10px; display: block;"></i>
-                        ผลการสแกน QR Code จะปรากฏที่นี่
-                    </p>`;
-                
-                copyBtn.disabled = true;
-                
-                if (stream) {
-                    scannerPlaceholder.style.display = 'none';
-                    video.style.display = 'block';
-                } else {
-                    scannerPlaceholder.style.display = 'flex';
-                    canvas.style.display = 'none';
-                }
-                
+
+            openBtn.addEventListener('click', function () {
+                if (!lastData) return;
+                const target = lastIsUrl ? lastData : 'https://' + lastData;
+                window.open(target, '_blank', 'noopener,noreferrer');
+            });
+
+            clearBtn.addEventListener('click', function () {
+                renderEmpty();
                 uploadInput.value = '';
+
+                if (stream) {
+                    setBadge('กำลังสแกน', 'badge-live');
+                    showVideo();
+                    if (!scanning) {
+                        scanning = true;
+                        requestAnimationFrame(scanFrame);
+                    }
+                } else {
+                    setBadge('ไม่ได้ใช้งาน');
+                    showPlaceholder();
+                }
             });
+
+            window.addEventListener('beforeunload', stopCamera);
         });
     </script>
 </body>

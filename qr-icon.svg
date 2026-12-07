@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="EZ QR Tools">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset=".48" stop-color="#6366f1"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".32"/>
+      <stop offset=".55" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="punch">
+      <rect width="512" height="512" fill="#fff"/>
+      <g fill="#000">
+        <rect x="116" y="116" width="88" height="88" rx="24"/>
+        <rect x="308" y="116" width="88" height="88" rx="24"/>
+        <rect x="116" y="308" width="88" height="88" rx="24"/>
+        <rect x="292" y="292" width="36" height="36" rx="10"/>
+        <rect x="376" y="376" width="36" height="36" rx="10"/>
+      </g>
+    </mask>
+  </defs>
+
+  <!-- plate -->
+  <rect width="512" height="512" rx="118" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="118" fill="url(#sheen)"/>
+  <rect x="1.5" y="1.5" width="509" height="509" rx="116.5" fill="none"
+        stroke="#ffffff" stroke-opacity=".22" stroke-width="3"/>
+
+  <!-- QR marks -->
+  <g mask="url(#punch)" fill="#ffffff">
+    <rect x="88" y="88" width="144" height="144" rx="38"/>
+    <rect x="280" y="88" width="144" height="144" rx="38"/>
+    <rect x="88" y="280" width="144" height="144" rx="38"/>
+    <rect x="280" y="280" width="60" height="60" rx="17"/>
+    <rect x="364" y="280" width="60" height="60" rx="17" opacity=".55"/>
+    <rect x="280" y="364" width="60" height="60" rx="17" opacity=".55"/>
+    <rect x="364" y="364" width="60" height="60" rx="17"/>
+  </g>
+
+  <!-- finder centres -->
+  <g fill="#ffffff">
+    <rect x="138" y="138" width="44" height="44" rx="13"/>
+    <rect x="330" y="138" width="44" height="44" rx="13"/>
+    <rect x="138" y="330" width="44" height="44" rx="13"/>
+  </g>
+</svg>
